@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 3</title>
+</head>
+<body>
+    <ul id="output"></ul>
+    <script>
+        const person = {
+            id: 1,
+            name: "Leanne Graham",
+            username: "Bret",
+            email: "Sincere@april.biz",
+            address: {
+                street: "Kulas Light",
+                suite: "Apt. 556",
+                city: "Gwenborough",
+                zipcode: "92998-3874",
+                geo: {
+                    lat: "-37.3159",
+                    lng: "81.1496"
+                }
+            },
+            phone: "1-770-736-8031 x56442",
+            website: "hildegard.org",
+            company: {
+                name: "Romaguera-Crona",
+                catchPhrase: "Multi-layered client-server neural-net",
+                bs: "harness real-time e-markets"
+            }
+        };
+        function renderObject(person) {
+            let output = document.getElementById("output");
+            for (let key in person) {
+                if (typeof person[key] === "object") {
+                    output.innerHTML += "<li>" + key + ":</li>";
+                    let nestedList = "<ul>";
+                    for (let nestedKey in person[key]) {
+                        if (typeof person[key][nestedKey] === "object") {
+                            nestedList += "<li>" + nestedKey + ":</li>";
+                            nestedList += "<ul>";
+                            for (let deepKey in person[key][nestedKey]) {
+                                nestedList += "<li>" + deepKey + ": " + person[key][nestedKey][deepKey] + "</li>";
+                            }
+                            nestedList += "</ul>";
+                        } else {
+                            nestedList += "<li>" + nestedKey + ": " + person[key][nestedKey] + "</li>";
+                        }
+                    }
+                    nestedList += "</ul>";
+                    output.innerHTML += nestedList;
+                } else {
+                    output.innerHTML += "<li>" + key + ": " + person[key] + "</li>";
+                }
+            }
+        }
+        renderObject(person);
+    </script>
+</body>
+</html>
